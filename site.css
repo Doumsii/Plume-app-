@@ -485,3 +485,52 @@ html{scroll-padding-top:96px}
 @media (prefers-contrast:more){
   .sitebar.scrolled{background:#0B1326;border-bottom-color:rgba(245,245,245,.35)}
 }
+
+/* ================= Langues : sélecteur à drapeaux ================= */
+.tools{display:flex;align-items:center;gap:clamp(12px,3vw,24px)}
+.lang{display:flex;align-items:center;gap:2px;direction:ltr}
+.lang button{display:grid;place-items:center;width:38px;height:32px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;opacity:.62;-webkit-tap-highlight-color:transparent;transition:background .3s var(--ease-out),opacity .3s var(--ease-out),transform .2s var(--ease-out)}
+.lang button img{display:block;width:22px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(245,245,245,.18)}
+.lang button[aria-pressed="true"]{background:rgba(245,245,245,.16);opacity:1}
+.lang button:active{transform:scale(.94)}
+@media (hover:hover){.lang button:hover{opacity:1}}
+@media (max-width:380px){.lang button{width:34px}.tools{gap:10px}.quiet{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.lang button{transition:none}.lang button:active{transform:none}}
+
+/* ================= Langues : arabe (droite à gauche) ================= */
+html[lang="ar"] body{font-family:'Noto Sans Arabic','Montserrat',system-ui,sans-serif;font-weight:400;line-height:1.85}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] .brand,html[lang="ar"] .line,html[lang="ar"] .mq-card blockquote,html[lang="ar"] .doors b,html[lang="ar"] .screens b,html[lang="ar"] .pn{font-family:'Noto Naskh Arabic','Playfair Display',serif;font-weight:600;line-height:1.5}
+html[lang="ar"] *{font-style:normal!important}
+html[lang="ar"] *{letter-spacing:0!important;text-transform:none}
+html[lang="ar"] .brand{font-family:'Playfair Display',serif;font-weight:400}
+html[lang="ar"] .line{text-align:right;font-weight:400}
+html[lang="ar"] .mq-card,html[lang="ar"] .maqsad .mq-card p,html[lang="ar"] .hero-grid,html[lang="ar"] .foot-grid,html[lang="ar"] .foot-copy{text-align:right}
+html[lang="ar"] .mq-yes li{padding-left:0;padding-right:18px}
+html[lang="ar"] .mq-yes li::before{left:auto;right:0}
+html[lang="ar"] .mq-card blockquote{padding-left:0;padding-right:18px;border-left:0;border-right:2px solid rgba(191,160,106,.55)}
+html[lang="ar"] .maqsad .mq-card p.mq-src{padding-left:0;padding-right:20px}
+html[lang="ar"] .legal-main ul{padding-left:0;padding-right:20px}
+/* Ce qui doit garder son sens de défilement : rangée de portes, carrousel d'avis (les flèches restent à leur place) */
+html[lang="ar"] .doors,html[lang="ar"] .dwrap .doors,html[lang="ar"] .avis,html[lang="ar"] .mq-steps,html[lang="ar"] .picks{direction:ltr}
+html[lang="ar"] .doors figcaption,html[lang="ar"] .avis .bulle,html[lang="ar"] .mq-steps>*,html[lang="ar"] .picks{direction:rtl}
+html[lang="ar"] .picks{flex-direction:row-reverse}
+/* Le Coran et les invocations restent en arabe, aligné à droite comme toujours ; la traduction française/anglaise disparaît en arabe */
+.tr:empty,.ref:empty,.hc-tr:empty{display:none}
+html[lang="ar"] #d-inv-ph{display:none}
+html[lang="ar"] .hc-ar,html[lang="ar"] .ans .ar{font-family:'Scheherazade New','Amiri',serif}
+html[lang="ar"] #ambtoast{font-family:'Noto Sans Arabic',system-ui,sans-serif}
+
+/* barre du haut : tout sur une ligne, même sur petit écran */
+.top{gap:12px}
+.brand,.quiet{white-space:nowrap}
+.tools{flex-shrink:0}
+@media (max-width:480px){
+  .top{gap:8px}
+  .brand{font-size:17px;gap:7px}
+  .tools{gap:12px}
+  .lang button{width:32px;height:30px}
+  .lang button img{width:20px;height:15px}
+  .quiet{font-size:13px}
+}
+@media (max-width:360px){.brand{font-size:15px}.lang button{width:28px}.tools{gap:8px}.quiet{font-size:12px}}
+html[lang="ar"] .loop .st:not(:last-child)::after{content:"\2190";right:auto;left:-7px}
