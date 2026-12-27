@@ -123,7 +123,8 @@ const gate=$('gate');const RM=matchMedia('(prefers-reduced-motion:reduce)').matc
     if(t<3.05)raf=requestAnimationFrame(image);else fermer();};
   if(RM)fermer();else{corps.classList.add('gating');
     gate.addEventListener('click',passer);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();passer();}});
-    const pretes=Promise.all([...gate.querySelectorAll('img')].map(i=>i.decode()));
+    /* Images chargées (et non decode(), qui peut rester en attente quand la page s'ouvre en arrière-plan). */
+    const pretes=Promise.all([...gate.querySelectorAll('img')].map(i=>i.complete&&i.naturalWidth?0:new Promise((oui,non)=>{if(i.complete){non();return;}i.addEventListener('load',oui);i.addEventListener('error',non);})));
     Promise.race([pretes,new Promise((_,non)=>setTimeout(non,2500))]).then(()=>{if(!fini)raf=requestAnimationFrame(image);},passer);}
 }
 
