@@ -34,6 +34,8 @@ section{padding-block:clamp(72px,11vw,128px)}
 @keyframes breathe{50%{box-shadow:0 0 0 1px rgba(143,216,234,.34),0 0 170px rgba(116,236,255,.26)}}
 h1{font-size:clamp(34px,6.4vw,58px);margin-bottom:20px}
 h1 em{font-style:italic;color:var(--gold)}
+/* Accueil sur téléphone : la question sur deux lignes nettes. */
+@media(max-width:760px){.hero h1{font-size:clamp(25px,7.5vw,44px);text-wrap:balance}.hero h1 em{display:block}}
 .hero p{font-size:19px;color:var(--soft);margin-bottom:34px}
 .go{display:inline-flex;align-items:center;gap:14px;font-family:var(--text);font-weight:600;font-size:16px;color:#EAF2FA;background:linear-gradient(180deg,#2A4360,#1C3350);border:1px solid #40607F;padding:15px 30px 15px 20px;border-radius:20px;text-decoration:none;box-shadow:0 14px 40px rgba(0,0,0,.35);transition:filter .2s var(--ease-out)}
 
