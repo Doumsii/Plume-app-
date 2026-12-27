@@ -96,7 +96,36 @@ demos.forEach((d,i)=>{const b=document.createElement('button');b.className='line
   b.textContent='« '+L10(d.user.length>70?d.user.slice(0,d.user.indexOf('.')+1):d.user)+' »';b.onclick=()=>{tick();think(i);};lines.appendChild(b);});
 let tw=0;function think(i){const bx=$('demobox');[...lines.children].forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));bx.classList.remove('idle');bx.classList.add('thinking');clearTimeout(tw);tw=setTimeout(()=>{show(i);bx.classList.remove('thinking');},matchMedia('(prefers-reduced-motion:reduce)').matches?0:3800);}
 $('demobox').classList.add('idle');
-const gate=$('gate');const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;const openGate=()=>{gate.classList.add('open');setTimeout(()=>document.body.classList.add('entered'),RM?0:600);};gate.addEventListener('click',openGate);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openGate();});setTimeout(openGate,RM?0:1200);
+const gate=$('gate');const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Porte d'entrée (27/12/2026, choix d'Ahmadou) : la bulle respire une fois, éclate en fines gouttes,
+   et la plume va se poser sur le logo du bandeau. S'ouvre seule en 3 s ; un toucher la passe. */
+{
+  const verre=$('gateVerre'),plume=$('gatePlume'),toile=$('gateEau'),cx=toile.getContext('2d'),corps=document.body;
+  const part=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),doux=t=>.5-.5*Math.cos(Math.PI*t),vol=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let raf=0,t0=0,gouttes=[],fini=false;
+  const pose=(e,o,s,x=0,y=0)=>{e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s})`;};
+  const entrer=()=>{gate.classList.add('open');corps.classList.add('entered');};
+  const fermer=()=>{if(fini)return;fini=true;cancelAnimationFrame(raf);entrer();corps.classList.remove('gating');gate.classList.add('fin');};
+  const passer=()=>{if(fini||gate.classList.contains('passe'))return;cancelAnimationFrame(raf);entrer();corps.classList.remove('gating');gate.classList.add('passe');setTimeout(fermer,450);};
+  /* Où se trouve le logo, dans toutes les langues (à droite en arabe). */
+  const cible=()=>{const l=document.querySelector('.brand .logo-s').getBoundingClientRect(),b=verre.offsetWidth;
+    return l.height&&l.bottom>0?{x:l.left+l.width/2-innerWidth/2,y:l.top+l.height/2-innerHeight*.46,s:l.height/(b*.76)}:{x:0,y:0,s:.8};};
+  const eclater=()=>{const R=verre.offsetWidth/2;for(let i=0;i<130;i++){const a=Math.random()*6.283,v=.25+Math.random()*.95;
+    gouttes.push({x:innerWidth/2+Math.cos(a)*R*.96,y:innerHeight*.46+Math.sin(a)*R*.96,vx:Math.cos(a)*v*R*.68,vy:Math.sin(a)*v*R*.68,r:.6+Math.random()*Math.random()*3.4,d:.5+Math.random()*.6});}};
+  const eau=t=>{const d=Math.min(2,devicePixelRatio||1);if(toile.width!==Math.round(innerWidth*d)||toile.height!==Math.round(innerHeight*d)){toile.width=Math.round(innerWidth*d);toile.height=Math.round(innerHeight*d);}
+    cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+    for(const g of gouttes){const u=t/g.d;if(u>=1)continue;const e=1-Math.pow(1-u,3);cx.globalAlpha=(1-u)*.85;cx.fillStyle=g.r>2?'#EAFBFF':'#9FEFFF';cx.beginPath();cx.arc(g.x+g.vx*e,g.y+g.vy*e+38*t*t,g.r*(1-u*.4),0,6.3);cx.fill();}};
+  const image=n=>{if(!t0)t0=n;const t=(n-t0)/1000,a=doux(part(t,0,.5)),r=doux(part(t,.35,1.3))*.07,e=part(t,1.35,1.5),v=vol(part(t,1.75,2.85)),c=cible();
+    pose(verre,a*(1-e),1+r+e*.07);pose(plume,a*(1-part(t,2.8,3.05)),(1+r*(1-v))*Math.pow(c.s,v),c.x*v,c.y*v);
+    if(t>=1.35){if(!gouttes.length)eclater();eau(t-1.35);}
+    if(t>=2.1)entrer();if(t>=2.8)corps.classList.remove('gating');
+    gate.style.setProperty('--gf',1-doux(part(t,2.15,2.95)));
+    if(t<3.05)raf=requestAnimationFrame(image);else fermer();};
+  if(RM)fermer();else{corps.classList.add('gating');
+    gate.addEventListener('click',passer);gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();passer();}});
+    const pretes=Promise.all([...gate.querySelectorAll('img')].map(i=>i.decode()));
+    Promise.race([pretes,new Promise((_,non)=>setTimeout(non,2500))]).then(()=>{if(!fini)raf=requestAnimationFrame(image);},passer);}
+}
 
 const T=[['Fatima','Asbahtou, invocation du matin','audio/fatima.mp3','app/fatima.jpg','La voix de l\'application',[]],['Oways Ahmad','Radîtu billāhi rabbā','audio/raditu.mp3','app/oways.jpg','Fondateur du label',[['YouTube','https://youtube.com/@plumedo2_records']]],['Ustadh Idriss','Al-Kahf, 9-12','audio/kahf.mp3','app/idriss.jpg','Détenteur d\'une ijaza en Hafs, Instant Coranique',[['YouTube','https://youtube.com/@instantcoranique'],['Instagram','https://www.instagram.com/instant_coranique'],['TikTok','https://www.tiktok.com/@instant_coranique']]],['Ustadh Mounir','Fussilat, versets 27 à 33','audio/mounir.mp3','app/mounir.jpg','Fondateur de Bibliodin, doctorant en théologie islamique',[['Bibliodin','https://bibliodin.com/'],['Instagram','https://www.instagram.com/mounirmonprofdarabe'],['YouTube','https://youtube.com/@mounirmonprofdarabe8460']]],['Ustadh Muhammad','Al-Fatiha','audio/fatiha.mp3','app/muhammad.jpg','Fondateur du centre Muddakir, professeur de Coran et d\'arabe',[['YouTube','https://youtube.com/@muddakkir']]]];
 const PEEK={souffle:[[['app/souffle1_p.jpg','Une citation pour l\'apaisement'],['app/souffle2_p.jpg','Une citation pour la gratitude']],'Le Souffle','Une pensée pour reprendre ton souffle, selon ton émotion du moment.'],oxygene:[[['app/voix_p.jpg','Les récitateurs du label'],['app/medit_p.jpg','Les méditations']],'Oxygène','Le Coran porté par les voix du label, et des méditations.'],heritage:[[['app/mushaf_p.jpg','Une page du Coran'],['app/ayyub_p.jpg','L\'invocation d\'Ayûb']],"L'Héritage",'Le Coran à lire et les invocations des prophètes.'],journal:[[['app/journal_bleu_p.jpg','La page du Journal'],['app/synthese_p.jpg','Le cheminement du mois']],'Le Journal','Tu écris ce que tu vis. Chaque mois, tu vois ton chemin.']};
