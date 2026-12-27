@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/beta/:path*", "destination": "/", "permanent": false },
+    { "source": "/recueil/:path*", "destination": "/", "permanent": false }
+  ]
+}
