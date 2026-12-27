@@ -1,11 +1,11 @@
 /* Généré par _build_langues/build.py : textes EN et AR. Clé = texte français normalisé. */
 window.I18N={
 "en": {
-"Plume d'O² : ce que tu vis mérite plus qu'une citation": "Plume d'O²: what you’re going through deserves more than a quote",
+"Plume d'O² : et si le Coran répondait à ce que tu vis ?": "Plume d'O²: what if the Quran spoke to what you’re going through?",
 "Être prévenu(e)": "Get notified",
-"Ce que tu vis mérite": "What you’re going through deserves",
-"plus qu'une citation.": "more than a quote.",
-"Tu écris ce que tu traverses. Le Coran te répond.": "You write what you’re going through. The Quran answers.",
+"Et si le Coran répondait": "What if the Quran spoke",
+"à ce que tu vis ?": "to what you’re going through?",
+"Écris ce que tu traverses. Reçois un repère, et un geste pour aujourd'hui.": "Write what you’re going through. Receive guidance, and one step for today.",
 "Tu écris ce que tu vis": "You write what you’re living",
 "Un verset te répond": "A verse answers you",
 "Une invocation, un récit": "A supplication, a story",
@@ -194,11 +194,11 @@ window.I18N={
 "L'ambiance sonore n'a pas pu se charger. Réessaie dans un instant.": "The ambient sound couldn’t load. Try again in a moment."
 },
 "ar": {
-"Plume d'O² : ce que tu vis mérite plus qu'une citation": "Plume d'O²: ما تمرّ به يستحق أكثر من اقتباس",
+"Plume d'O² : et si le Coran répondait à ce que tu vis ?": "Plume d'O²: ماذا لو أجابك القرآن عمّا تعيشه؟",
 "Être prévenu(e)": "نبّهني",
-"Ce que tu vis mérite": "ما تعيشه يستحق",
-"plus qu'une citation.": "أكثر من اقتباس.",
-"Tu écris ce que tu traverses. Le Coran te répond.": "تكتب ما تمرّ به، ويجيبك القرآن.",
+"Et si le Coran répondait": "ماذا لو أجابك القرآن",
+"à ce que tu vis ?": "عمّا تعيشه؟",
+"Écris ce que tu traverses. Reçois un repère, et un geste pour aujourd'hui.": "اكتب ما تمرّ به، وتلقَّ هدايةً، وخطوةً ليومك.",
 "Tu écris ce que tu vis": "تكتب ما تعيشه",
 "Un verset te répond": "آية تجيبك",
 "Une invocation, un récit": "دعاء وقصة",
