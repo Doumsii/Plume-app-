@@ -285,6 +285,7 @@ window.I18N={
 "Confidentialité de l'app": "خصوصية التطبيق",
 "Conditions de l'app": "شروط التطبيق",
 "Suppression du compte": "حذف الحساب",
+"Questions": "أسئلة",
 "Nous suivre": "تابعونا",
 "Refermer": "إغلاق",
 "Entrer sur le site": "ادخل الموقع",
