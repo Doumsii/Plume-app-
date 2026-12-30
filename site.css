@@ -292,6 +292,7 @@ body{margin:0}
 .maqsad .mq-yes{list-style:none;margin:34px auto 0;padding:0;width:fit-content;max-width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:16px;line-height:1.55;color:var(--ink)}
 .mq-yes li{position:relative;padding-left:18px}
 .mq-yes li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px rgba(116,236,255,.7)}
+.maqsad p.mq-orig{font-family:inherit;font-style:normal;font-size:14px;line-height:1.6;letter-spacing:.01em;color:var(--soft);max-width:520px;margin:26px auto 0;text-align:center}
 .mq-path{position:relative;margin-top:56px;padding:44px 0 34px;border-block:1px solid rgba(245,245,245,.1)}
 .mq-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr)}
 .mq-steps::before{content:"";position:absolute;top:9px;left:16.66%;right:16.66%;height:1px;background:linear-gradient(90deg,rgba(143,216,234,.1),rgba(143,216,234,.35),rgba(143,216,234,.1))}
